@@ -16,6 +16,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.setActivationPolicy(.regular)
             NSApp.activate(ignoringOtherApps: true)
         }
+        let center = NotificationCenter.default
+        center.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { note in
+            guard Self.isMainWindow(note.object) else { return }
+            NSApp.setActivationPolicy(.accessory)
+        }
+        center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { note in
+            guard Self.isMainWindow(note.object), NSApp.activationPolicy() != .regular else { return }
+            NSApp.setActivationPolicy(.regular)
+            NSApp.activate(ignoringOtherApps: true)
+        }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag { NSApp.setActivationPolicy(.regular) }
+        return true
+    }
+
+    private static func isMainWindow(_ object: Any?) -> Bool {
+        (object as? NSWindow)?.identifier?.rawValue.contains("main") == true
     }
 }
 

@@ -63,6 +63,7 @@ struct MenuBarContent: View {
     }
 
     private func open() {
+        NSApp.setActivationPolicy(.regular)
         openWindow(id: "main")
         NSApp.activate(ignoringOtherApps: true)
     }
