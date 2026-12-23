@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  <a href="https://dbmcp.vercel.app"><b>Website</b></a> &nbsp;·&nbsp; <a href="../../releases/latest"><b>Download</b></a>
+</p>
+
+<p align="center">
   <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-000?logo=apple">
   <img alt="Swift" src="https://img.shields.io/badge/SwiftUI-Liquid%20Glass-F05138?logo=swift&logoColor=white">
   <img alt="Rust" src="https://img.shields.io/badge/core-Rust-B7410E?logo=rust">
