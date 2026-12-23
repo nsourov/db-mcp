@@ -1,0 +1,29 @@
+[package]
+name = "dbmcp-core"
+version = "0.1.0"
+description = "Safe database access for AI agents over MCP"
+edition = "2024"
+
+[lib]
+name = "dbmcp_core"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.55.0", features = ["full"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "mysql"] }
+rmcp = { version = "3.17.0", features = ["server", "transport-streamable-http-server"] }
+axum = "0.8.9"
+keyring = { version = "4.2.0", features = ["apple-native-keyring-store"] }
+sqlparser = "0.64.0"
+uuid = { version = "1.30.0", features = ["v4"] }
+chrono = { version = "0.4.46", features = ["serde"] }
+tokio-util = "0.7.20"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

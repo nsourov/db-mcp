@@ -1,0 +1,8 @@
+.DS_Store
+.idea
+.vscode
+
+/build
+/core/target
+/mac/.build
+/mac/.swiftpm

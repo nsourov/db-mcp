@@ -1,0 +1,5 @@
+module CDbMcp {
+    header "dbmcp.h"
+    link "dbmcp_core"
+    export *
+}
